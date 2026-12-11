@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eloham Ange Bifamy — Black Lagoon Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@400;600;700&display=swap');
+
+:root {
+  --gold:#d8b36b;
+  --red:#b72b28;
+  --dark:#101116;
+  --cream:#eee4d0;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#101116;
+  color:var(--cream);
+  font-family:Rajdhani,sans-serif;
+}
+
+button { font:inherit; cursor:pointer; }
+
+#app {
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:#17191d;
+}
+
+/* DÉCORS */
+
+.scene {
+  min-height:100vh;
+  position:relative;
+  display:none;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.scene.active {
+  display:block;
+  animation:sceneIn .8s both;
+}
+
+@keyframes sceneIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+
+/* BAR YELLOW FLAG */
+
+#home {
+  background:
+    linear-gradient(90deg,#090a0bdc,#090a0b50),
+    url("yellow-flag.jpg") center/cover,
+    linear-gradient(145deg,#57372b,#17191d 65%);
+}
+
+.bar-light {
+  position:absolute;
+  top:0;
+  left:15%;
+  width:70%;
+  height:65%;
+  background:radial-gradient(ellipse,#d59b4c38,transparent 65%);
+  animation:lamp 4s infinite alternate;
+  pointer-events:none;
+}
+
+@keyframes lamp {
+  from { opacity:.5; }
+  to { opacity:1; }
+}
+
+.bar-sign {
+  position:absolute;
+  top:15%;
+  left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  padding:12px 30px;
+  background:#b52a25;
+  border:5px solid #d6ad70;
+  color:#fff0d3;
+  font:clamp(24px,4vw,48px) Anton;
+  letter-spacing:4px;
+  box-shadow:0 0 30px #000;
+  white-space:nowrap;
+}
+
+.bar-counter {
+  position:absolute;
+  bottom:0;
+  height:26%;
+  width:100%;
+  background:linear-gradient(#6c4230,#241a17);
+  border-top:12px solid #a4774d;
+  box-shadow:0 -15px 40px #0008;
+}
+
+.bar-table {
+  position:absolute;
+  bottom:19%;
+  left:10%;
+  width:80%;
+  height:13px;
+  background:#7c5134;
+  box-shadow:0 8px 0 #39271e;
+}
+
+.bar-stool {
+  position:absolute;
+  bottom:4%;
+  width:65px;
+  height:105px;
+  border-radius:15px 15px 5px 5px;
+  background:#5a3428;
+  border-bottom:12px solid #241b18;
+}
+
+.bar-stool.one { left:35%; }
+.bar-stool.two { left:64%; }
+
+/* PERSONNAGES */
+
+.characters {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
+.person {
+  position:absolute;
+  bottom:17%;
+  width:min(27vw,300px);
+  max-height:65%;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 12px #000b);
+  transform-origin:bottom center;
+}
+
+.person.revy {
+  left:23%;
+  animation:sitMove 3s ease-in-out infinite;
+}
+
+.person.rock {
+  left:52%;
+  animation:rockTalk 3.5s ease-in-out infinite;
+}
+
+@keyframes sitMove {
+  0%,100% { transform:rotate(-1deg) translateY(0); }
+  50% { transform:rotate(1deg) translateY(-5px); }
+}
+
+@keyframes rockTalk {
+  0%,100% { transform:rotate(0) translateY(0); }
+  40% { transform:rotate(-1deg) translateY(-4px); }
+  70% { transform:rotate(1deg) translateY(0); }
+}
+
+/* EN-TÊTE ET MENU */
+
+header {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 5%;
+  background:linear-gradient(#08090bdc,transparent);
+}
+
+.logo {
+  font:clamp(20px,3vw,34px) Anton;
+  line-height:1;
+  text-shadow:2px 3px #000;
+}
+
+.logo span { color:var(--gold); }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end;
+}
+
+nav button {
+  color:white;
+  background:#11151acc;
+  border:1px solid #d8b36b77;
+  padding:9px 14px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  font-weight:bold;
+  transition:.25s;
+}
+
+nav button:hover,
+nav button.active {
+  background:var(--gold);
+  color:#17120c;
+  transform:translateY(-3px);
+}
+
+/* TEXTE */
+
+.intro {
+  position:absolute;
+  z-index:5;
+  top:27%;
+  left:5%;
+  width:min(440px,42%);
+  padding:24px;
+  background:#0b0d10d9;
+  border-left:4px solid var(--gold);
+  box-shadow:0 10px 40px #0009;
+  animation:appear .8s both;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(25px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.kicker {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+h1 {
+  font:clamp(35px,5vw,65px)/.95 Anton;
+  text-transform:uppercase;
+  margin:14px 0;
+}
+
+h1 span { color:var(--gold); }
+
+.intro p {
+  font-size:19px;
+  line-height:1.4;
+}
+
+.action {
+  background:var(--red);
+  border:1px solid #e8a39c;
+  color:white;
+  padding:12px 18px;
+  margin-top:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.action:hover {
+  background:#e04a40;
+  transform:translateY(-3px);
+}
+
+/* COMPÉTENCES : BALALAIKA */
+
+#skills {
+  background:
+    linear-gradient(90deg,#090a0bdc,#090a0b88),
+    url("balalaika-room.jpg") center/cover,
+    linear-gradient(135deg,#3b2521,#17191d);
+}
+
+.balalaika {
+  position:absolute;
+  bottom:0;
+  right:8%;
+  height:75%;
+  max-width:42%;
+  object-fit:contain;
+  filter:drop-shadow(0 15px 20px #000);
+  animation:standMove 4s ease-in-out infinite;
+  transform-origin:bottom;
+}
+
+@keyframes standMove {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-5px); }
+}
+
+.notebook {
+  position:absolute;
+  z-index:6;
+  right:28%;
+  bottom:35%;
+  width:150px;
+  height:190px;
+  background:linear-gradient(90deg,#56341f,#a87946);
+  border:5px solid #d3b17a;
+  border-radius:5px 15px 15px 5px;
+  box-shadow:8px 10px 20px #000;
+  transform:rotate(-8deg);
+  transition:.5s;
+  cursor:pointer;
+}
+
+.notebook::before {
+  content:"DOSSIER PERSONNEL";
+  position:absolute;
+  inset:30px 8px;
+  border:1px solid #e6c58e;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#f4dfb7;
+  font:18px Anton;
+}
+
+.notebook:hover { transform:rotate(0) scale(1.05); }
+
+.notebook.open {
+  transform:rotate(0) translateX(-30px) scale(1.1);
+}
+
+.skill-page {
+  display:none;
+  position:absolute;
+  z-index:8;
+  right:5%;
+  top:20%;
+  width:min(390px,48%);
+  padding:22px;
+  background:#e5d3aa;
+  color:#241b13;
+  border:8px double #704b2b;
+  box-shadow:0 10px 40px #000;
+  animation:appear .4s both;
+}
+
+.skill-page.visible { display:block; }
+
+.skill-page h2 {
+  font:28px Anton;
+  margin-top:0;
+}
+
+.skill-page p {
+  border-bottom:1px solid #9a8056;
+  padding-bottom:8px;
+  font-weight:bold;
+}
+
+/* PARCOURS : BATEAU */
+
+#journey {
+  background:
+    linear-gradient(180deg,#141c2b55,#080d16bb),
+    url("lagoon-boat.jpg") center/cover,
+    linear-gradient(#466276,#101923);
+}
+
+.water {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:28%;
+  background:repeating-linear-gradient(
+    0deg,#172e3b 0 8px,#294d5c 9px 12px
+  );
+  opacity:.8;
+  animation:water 2s linear infinite;
+}
+
+@keyframes water {
+  from { background-position:0 0; }
+  to { background-position:0 40px; }
+}
+
+.ship {
+  position:absolute;
+  z-index:2;
+  bottom:20%;
+  left:12%;
+  width:75%;
+  height:25%;
+  background:linear-gradient(160deg,#52616a,#202b32 60%,#111);
+  clip-path:polygon(0 0,100% 0,87% 100%,12% 100%);
+  border-bottom:8px solid #8a9a9d;
+  transition:transform 4s ease-in-out;
+}
+
+.ship::before {
+  content:"BLACK LAGOON";
+  position:absolute;
+  top:25%;
+  left:35%;
+  color:#eee;
+  font:clamp(18px,3vw,35px) Anton;
+  letter-spacing:3px;
+}
+
+.ship.moving {
+  transform:translateX(110vw);
+}
+
+.boat-character {
+  position:absolute;
+  z-index:4;
+  height:55%;
+  max-width:28%;
+  bottom:29%;
+  right:14%;
+  object-fit:contain;
+  filter:drop-shadow(0 10px 15px #000);
+  animation:standMove 3s infinite;
+}
+
+.journey-panel {
+  position:absolute;
+  z-index:6;
+  top:23%;
+  left:5%;
+  width:min(420px,45%);
+  padding:20px;
+  background:#090c12e8;
+  border-left:4px solid var(--gold);
+}
+
+.locked {
+  opacity:.5;
+  cursor:not-allowed;
+  filter:grayscale(1);
+}
+
+/* PROJETS : ROCK AU PC */
+
+#projects {
+  background:
+    linear-gradient(90deg,#090a0bc9,#090a0b55),
+    url("yellow-flag.jpg") center/cover,
+    linear-gradient(135deg,#29251e,#101116);
+}
+
+.computer-desk {
+  position:absolute;
+  bottom:13%;
+  left:35%;
+  width:50%;
+  height:25px;
+  background:#66442e;
+  box-shadow:0 10px 0 #211710;
+}
+
+.computer {
+  position:absolute;
+  bottom:calc(13% + 25px);
+  left:48%;
+  width:220px;
+  height:150px;
+  border:12px solid #252b32;
+  border-bottom:25px solid #252b32;
+  background:radial-gradient(circle,#3a8290,#101a25);
+  box-shadow:0 0 30px #5ca9bd55;
+}
+
+.computer::after {
+  content:"";
+  position:absolute;
+  bottom:-42px;
+  left:40%;
+  width:20%;
+  height:25px;
+  background:#252b32;
+}
+
+.rock-computer {
+  position:absolute;
+  z-index:4;
+  bottom:13%;
+  left:13%;
+  height:65%;
+  max-width:38%;
+  object-fit:contain;
+  transform-origin:bottom;
+  animation:typing 1.8s infinite ease-in-out;
+}
+
+@keyframes typing {
+  0%,100% { transform:translateY(0) rotate(0); }
+  50% { transform:translateY(-4px) rotate(1deg); }
+}
+
+/* MUSIQUE */
+
+.music {
+  position:fixed;
+  z-index:20;
+  bottom:15px;
+  right:15px;
+  background:#090a0deF;
+  border:1px solid var(--gold);
+  padding:12px;
+  width:220px;
+  box-shadow:0 5px 20px #000;
+}
+
+.music strong {
+  display:block;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+.music button {
+  margin-top:8px;
+  margin-right:5px;
+  background:#282b30;
+  border:1px solid #aaa;
+  color:white;
+  padding:7px 12px;
+}
+
+.music button:hover { background:var(--red); }
+
+#spotify {
+  display:none;
+  width:100%;
+  height:152px;
+  margin-top:8px;
+  border:0;
+}
+
+#spotify.visible { display:block; }
+
+@media(max-width:750px) {
+  header {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+    padding:12px;
+  }
+
+  nav { justify-content:flex-start; }
+
+  nav button { padding:7px 9px; font-size:12px; }
+
+  .intro {
+    top:28%;
+    left:4%;
+    width:92%;
+    padding:15px;
+  }
+
+  .intro p { font-size:16px; }
+
+  .person { width:42vw; max-height:42%; bottom:0; }
+  .person.revy { left:5%; }
+  .person.rock { left:50%; }
+
+  .bar-sign { top:18%; font-size:24px; }
+
+  .balalaika {
+    height:43%;
+    max-width:48%;
+    right:2%;
+  }
+
+  .notebook {
+    width:100px;
+    height:130px;
+    right:35%;
+    bottom:22%;
+  }
+
+  .skill-page {
+    top:43%;
+    right:3%;
+    width:58%;
+    padding:12px;
+  }
+
+  .journey-panel {
+    top:25%;
+    left:4%;
+    width:92%;
+  }
+
+  .boat-character { height:36%; bottom:23%; right:5%; }
+
+  .ship { bottom:16%; width:90%; left:4%; }
+
+  .rock-computer { height:43%; left:3%; }
+
+  .computer { width:120px; height:95px; left:45%; }
+
+  .computer-desk { left:20%; width:75%; }
+
+  .music {
+    bottom:5px;
+    right:5px;
+    width:185px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<header>
+  <div class="logo">ELOHAM ANGE <span>BIFAMY</span></div>
+
+  <nav>
+    <button class="active" onclick="changeScene('home',this)">Accueil</button>
+    <button onclick="changeScene('skills',this)">Compétences</button>
+    <button onclick="changeScene('journey',this)">Parcours</button>
+    <button onclick="changeScene('projects',this)">Projets</button>
+  </nav>
+</header>
+
+<!-- ACCUEIL : YELLOW FLAG -->
+
+<section class="scene active" id="home">
+  <div class="bar-light"></div>
+  <div class="bar-sign">YELLOW FLAG</div>
+  <div class="bar-counter"></div>
+  <div class="bar-table"></div>
+  <div class="bar-stool one"></div>
+  <div class="bar-stool two"></div>
+
+  <div class="characters">
+    <img class="person revy" src="revy.png" alt="Revy">
+    <img class="person rock" src="rock.png" alt="Rock">
+  </div>
+
+  <div class="intro">
+    <div class="kicker">ROANAPUR — DOSSIER 001</div>
+    <h1>Bienvenue chez <span>moi</span></h1>
+    <p>
+      Je suis Eloham Ange Bifamy.
+      Entre informatique, créativité et nouvelles découvertes,
+      bienvenue dans mon portfolio.
+    </p>
+    <button class="action" onclick="changeSceneById('skills')">
+      Consulter mon dossier →
+    </button>
+  </div>
+</section>
+
+<!-- COMPÉTENCES : BALALAIKA -->
+
+<section class="scene" id="skills">
+  <div class="intro">
+    <div class="kicker">DOSSIER — COMPÉTENCES</div>
+    <h1>Le carnet de <span>Balalaika</span></h1>
+    <p>
+      Balalaika a préparé un dossier sur mes compétences.
+      Clique sur le carnet pour le consulter.
+    </p>
+    <button class="action" onclick="openNotebook()">
+      Ouvrir le carnet
+    </button>
+  </div>
+
+  <img class="balalaika" src="balalaika.png" alt="Balalaika">
+
+  <button class="notebook" onclick="openNotebook()" aria-label="Ouvrir le carnet"></button>
+
+  <div class="skill-page" id="skillPage">
+    <h2>DOSSIER PERSONNEL</h2>
+    <p>01 — HTML : structure de pages web</p>
+    <p>02 — CSS : design et animations</p>
+    <p>03 — JavaScript : interactions</p>
+    <p>04 — Python : programmation</p>
+    <button class="action" onclick="openNotebook()">Fermer le carnet</button>
+  </div>
+</section>
+
+<!-- PARCOURS : LE BATEAU -->
+
+<section class="scene" id="journey">
+  <div class="water"></div>
+  <div class="ship" id="ship"></div>
+  <img class="boat-character" src="revy.png" alt="Revy">
+
+  <div class="journey-panel" id="journeyPanel">
+    <div class="kicker">BLACK LAGOON — ITINÉRAIRE</div>
+    <h1>Mon <span>parcours</span></h1>
+    <p id="journeyText">
+      Revy t'accompagne sur le bateau.
+      Choisis ta prochaine destination.
+    </p>
+
+    <button class="action" onclick="startJourney('lycee')">
+      Lycée
+    </button>
+
+    <button class="action" onclick="startJourney('superieur')">
+      Études supérieures
+    </button>
+
+    <button class="action locked" disabled>
+      🔒 Avenir — verrouillé
+    </button>
+  </div>
+</section>
+
+<!-- PROJETS : ROCK AU PC -->
+
+<section class="scene" id="projects">
+  <div class="computer-desk"></div>
+  <div class="computer"></div>
+
+  <img class="rock-computer" src="rock.png" alt="Rock devant son ordinateur">
+
+  <div class="intro">
+    <div class="kicker">ROANAPUR — ESPACE DE TRAVAIL</div>
+    <h1>Les <span>projets</span></h1>
+    <p>
+      Rock travaille actuellement sur l'ordinateur.
+      Cette rubrique sera bientôt remplie de mes projets.
+    </p>
+    <p style="color:var(--gold)">DOSSIER EN CONSTRUCTION...</p>
+  </div>
+</section>
+
+<!-- MUSIQUE -->
+
+<div class="music">
+  <strong>ROANAPUR RADIO</strong>
+  <small id="musicStatus">Travis Scott — Spotify</small>
+  <div>
+    <button onclick="showMusic()">♫ Musique</button>
+    <button onclick="hideMusic()">■ Arrêter</button>
+  </div>
+
+  <iframe id="spotify"
+    src="https://open.spotify.com/embed/artist/0Y5tJX1MQlPlqiwlOH1tJY"
+    allow="autoplay; encrypted-media">
+  </iframe>
+</div>
+
+</div>
+
+<script>
+let audioContext;
+let notebookOpen = false;
+
+function sound(type="click") {
+  try {
+    audioContext = audioContext ||
+      new (window.AudioContext || window.webkitAudioContext)();
+
+    if (audioContext.state === "suspended") audioContext.resume();
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const now = audioContext.currentTime;
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    if (type === "door") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160,now);
+      osc.frequency.exponentialRampToValueAtTime(55,now+.4);
+      gain.gain.setValueAtTime(.12,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.4);
+      osc.start(now);
+      osc.stop(now+.41);
+    } else if (type === "engine") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(75,now);
+      osc.frequency.linearRampToValueAtTime(120,now+.8);
+      gain.gain.setValueAtTime(.07,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.8);
+      osc.start(now);
+      osc.stop(now+.81);
+    } else {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(650,now);
+      osc.frequency.exponentialRampToValueAtTime(280,now+.08);
+      gain.gain.setValueAtTime(.07,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.09);
+      osc.start(now);
+      osc.stop(now+.1);
+    }
+  } catch(e) {}
+}
+
+function changeScene(id,button) {
+  sound("door");
+
+  document.querySelectorAll(".scene").forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+}
+
+function changeSceneById(id) {
+  const button = [...document.querySelectorAll("nav button")]
+    .find(b => b.textContent.toLowerCase().includes(id === "skills" ? "compétences" : id));
+
+  changeScene(id,button);
+}
+
+function openNotebook() {
+  sound("door");
+  notebookOpen = !notebookOpen;
+
+  document.querySelector(".notebook").classList.toggle("open",notebookOpen);
+  document.getElementById("skillPage").classList.toggle("visible",notebookOpen);
+}
+
+function startJourney(destination) {
+  sound("engine");
+
+  const ship = document.getElementById("ship");
+  const text = document.getElementById("journeyText");
+
+  ship.classList.add("moving");
+  text.textContent = "Le bateau démarre... Destination en cours de navigation.";
+
+  setTimeout(() => {
+    ship.classList.remove("moving");
+
+    if (destination === "lycee") {
+      text.textContent = "Arrivée au lycée ! Revy t'accompagne pour cette étape de ton parcours.";
+    } else {
+      text.textContent = "Le bateau avance vers les études supérieures. Nouvelle destination atteinte !";
+    }
+  },4000);
+}
+
+function showMusic() {
+  sound("click");
+  document.getElementById("spotify").classList.add("visible");
+  document.getElementById("musicStatus").textContent =
+    "Choisis un morceau dans Spotify";
+}
+
+function hideMusic() {
+  sound("click");
+  const player = document.getElementById("spotify");
+  player.src = player.src;
+  player.classList.remove("visible");
+  document.getElementById("musicStatus").textContent = "Musique arrêtée";
+}
+
+/* Bruitages discrets lors des clics */
+document.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    // Les boutons avec un son spécifique gèrent leur propre effet.
+  });
+});
+</script>
+
+</body>
+</html>
+
